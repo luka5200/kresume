@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>林可 (Lin Ke) - Personal Resume</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- 
+    ======================================================================
+    ======================================================================
+    /* ===== 填表区：改这里改这里改这里 ===== */
+    ======================================================================
+    ======================================================================
+    -->
+    <script>
+        const RESUME_DATA = {
+            // --- 个人信息 ---
+            name: "林可",
+            avatarUrl: "./images/my-avatar.jpg",
+            title: "品牌策划 | 内容运营 | 党建企宣",
+            titleEn: "Brand Strategist | Content Operator | Corp. Communications",
+            slogan: "以创意驱动增长，用内容连接价值。",
+            sloganEn: "Driving Growth with Creativity, Connecting Value with Content.",
+
+            // --- 图片资源映射 ---
+            eduLogos: {
+                cuhk: "./images/project-CU.png",
+                fzu: "./images/project-FZU.png"
+            },
+            portfolioImages: [
+                "https://placehold.co/600x400?text=Project+Alpha",
+                "https://placehold.co/600x400?text=Project+Beta"
+            ],
+
+            // --- 导航栏 ---
+            navigation: [
+                { name: "首页", nameEn: "Home", link: "#home" },
+                { name: "关于我", nameEn: "About", link: "#about" },
+                { name: "教育背景", nameEn: "Education", link: "#education" },
+                { name: "工作经历", nameEn: "Experience", link: "#experience" },
+                { name: "作品展示", nameEn: "Portfolio", link: "#portfolio" },
+                { name: "奖项荣誉", nameEn: "Awards", link: "#awards" },
+                { name: "联系我", nameEn: "Contact", link: "#contact" }
+            ],
+
+            // --- 关于我 ---
+            about: {
+                title: "关于我",
+                titleEn: "About Me",
+                description: "一个拥有商业和艺术交叉背景的创意人。热衷于通过精准的品牌策略、引人入胜的内容以及富有创意的活动策划，为企业注入活力并实现商业增长。擅长运用AIGC工具赋能内容创作，并对人性与科技的交汇点充满好奇。",
+                descriptionEn: "A creative professional with a background at the intersection of business and art. Passionate about revitalizing brands and driving business growth through precise brand strategy, engaging content, and innovative event planning. Adept at leveraging AIGC tools to empower content creation and endlessly curious about the confluence of humanity and technology."
+            },
+
+            // --- 教育背景 ---
+            education: {
+                title: "教育背景",
+                titleEn: "Education",
+                items: [
+                    {
+                        logoKey: "cuhk",
+                        university: "香港中文大学",
+                        degree: "电子商贸与物流技术 硕士研究生",
+                        duration: "2019.9 - 2020.11",
+                        tags: ["QS世界大学排名前40"]
+                    },
+                    {
+                        logoKey: "fzu",
+                        university: "福州大学",
+                        degree: "物流管理 本科 管理学学士",
+                        duration: "2015.9 - 2019.6",
+                        tags: ["211 高校", "学生会文化部干事", "院级毕业采访视频剪辑策划", "十佳歌手大赛策划执行"]
+                    }
+                ]
+            },
+
+            // --- 核心技能 ---
+            skills: {
+                title: "核心技能",
+                titleEn: "Skills",
+                items: ["AIGC 内容创作", "Prompt Engineering", "品牌策略", "活动策划", "内容运营", "文案与脚本", "视频摄制", "摄影", "文学创作", "企业文化宣推"]
+            },
+
+            // --- 工作经历 ---
+            experience: {
+                title: "工作经历",
+                titleEn: "Work Experience",
+                items: [
+                    { time: "2023.3 - 2023.9", role: "教务处行政管理岗", company: "福州大学", description: ["1.教学管理业务：负责教学管理系统，处理数据采集、信息填报、公文流转及归档。", "2.人事行政业务：协助进行人事考勤、制度文件汇编，并草拟部门工作计划与会议纪要; ","3.文书宣传工作: 草拟教务处工作计划、总结、通知、新闻稿、会议纪要等文字工作，协助其它部门完成教务处综合类文字工作并维护教务处相关网站及微信公众号;"] },
+                    { time: "2021.1 - 2022.8", role: "小程序运营专员", company: "厦门市美亚柏科信息股份有限公司", description: ["1.平台管理：负责取证小程序平台运营，进行用户/数据分析、用户画像制定和平台推广。", "2.活动策划与执行：策划并执行全国性小程序大赛，负责品牌海报、视频制作等。","3. 社媒推广：负责平台推广，","3.社媒推广：负责平台推广，通过赛事和一系列矩阵生态活动引流用户2w+,增加平台UGC作品2000+","4.企宣与党建：负责中心（事业群）相关活动、品牌策划宣传，视频拍摄制作、培训，曾任美亚柏科党支部宣传委员，牵头党支部党建宣传实操：组织党纪党规学习宣传活动、撰写党务材料、统筹党建新媒体运营，深耕党务工作全流程，练就扎实的党政文书功底与活动策划执行能力。"] },
+                    { time: "2020.7 - 2020.9", role: "内容运营实习生", company: "阿里巴巴 (优酷)", description: ["1.大型传媒项目：协助策划执行了第八届 CUBA 相关衍生节目以及宣推方案以及优酷 《这就是灌篮 3》A 级综艺预热活动及后期宣推互动活动方案；", "2.日常内容运营及活动策划：协助负责频道常态内容运营，栏目和节目的策划与执行；协助负责分类和标签的内容质量评估运营维护工作。策划执行优酷体育潮鞋社区线上拉新活动，分析用户数据以优化分发策略。"] },
+                    { time: "2020.3 - 2020.6", role: "产品运营实习生", company: "腾讯 (微视)", description: ["1.产品运营：研究全球短视频玩法，进行用户研究和访谈，输出产品分析与复盘。", "2.社群活动策划：协助策划、开展用户社群促活活动，如“陈芊芊”剧集相关挂件活动。共吸引上万+用户参加，并产出短视频作品上千条。促进日活。"] },
+                ]
+            },
+
+            // --- 作品展示 ---
+            portfolio: {
+                title: "作品展示",
+                titleEn: "Selected Works",
+                items: [
+                    { title: "破万级浏览量视频作品", desc: "点击卡片查看详情 / Click to view details", imageUrl: "./images/p1.jpg", link: "https://www.bilibili.com/video/BV197411M78C/?spm_id_from=333.999.0.0&vd_source=5905068224243423236" },
+                    { title: "运营多个万粉KOC小红书账号", desc: "点击卡片查看详情 / Click to view details", imageUrl: "./images/p2.jpg", link: "#" },
+                    { title: "公文类推文", desc: "点击卡片查看详情 / Click to view details", imageUrl: "./images/p3.jpg", link: "#" },
+                    { title: "产品类推文", desc: "点击卡片查看详情 / Click to view details", imageUrl: "./images/p4.jpg", link: "#" },
+                    { title: "生活类推文作品", desc: "点击卡片查看详情 / Click to view details", imageUrl: "./images/p5.jpg", link: "#" },
+                    { title: "娱乐类讲解视频", desc: "点击卡片查看详情 / Click to edit title", imageUrl: "./images/p6.jpg", link: "#" },
+                    { title: "本地垂类KOC账号运营", desc: "点击卡片查看详情 / Click to edit title", imageUrl: "./images/p7.jpg", link: "#" },
+                    { title: "本地垂类KOC账号运营", desc: "点击卡片查看详情 / Click to edit title", imageUrl: "./images/p8.jpg", link: "#" },
+                    { title: "作品 9", desc: "点击修改标题 / Click to edit title", imageUrl: "./images/p9.jpg", link: "#" },
+                    { title: "作品 10", desc: "点击修改标题 / Click to edit title", imageUrl: "./images/p10.jpg", link: "#" },
+                    { title: "作品 11", desc: "点击修改标题 / Click to edit title", imageUrl: "./images/p11.jpg", link: "#" },
+                    { title: "作品 12", desc: "点击修改标题 / Click to edit title", imageUrl: "./images/p12.jpg", link: "#" },
+                    { title: "作品 13", desc: "点击修改标题 / Click to edit title", imageUrl: "./images/p13.jpg", link: "#" },
+                    { title: "作品 14", desc: "点击修改标题 / Click to edit title", imageUrl: "./images/p14.jpg", link: "#" },
+                    { title: "作品 15", desc: "点击修改标题 / Click to edit title", imageUrl: "./images/p15.jpg", link: "#" },
+                    { title: "作品 16", desc: "点击修改标题 / Click to edit title", imageUrl: "./images/p16.jpg", link: "#" },
+                    { title: "作品 17", desc: "点击修改标题 / Click to edit title", imageUrl: "./images/p17.jpg", link: "#" },
+                    { title: "作品 18", desc: "点击修改标题 / Click to edit title", imageUrl: "./images/p18.jpg", link: "#" },
+                    { title: "作品 19", desc: "点击修改标题 / Click to edit title", imageUrl: "./images/p19.jpg", link: "#" },
+                    { title: "作品 20", desc: "点击修改标题 / Click to edit title", imageUrl: "./images/p20.jpg", link: "#" }
+                ]
+            },
+
+            // --- 奖项荣誉 ---
+            awards: {
+                title: "奖项证书",
+                titleEn: "Awards & Honors",
+                items: [
+                    "2016: 全国'外研社杯'大学生英语竞赛福建省赛区写作组三等奖",
+                    "2017: 福州大学2016-2017学年“创新创业之星”",
+                    "雅思、英语六级、计算机二级"
+                ]
+            },
+
+            // --- 联系我 ---
+            contact: {
+                title: "联系我",
+                titleEn: "Contact Me",
+                items: [
+                    { type: "Email", value: "linxiaoxiaomi@163.com", icon: "✉️" },
+                    { type: "WeChat", value: "Hermione_97", icon: "💬" }
+                ]
+            }
+        };
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        :root {
+            --spotlight-size: 350px;
+            --gold-color: rgba(212, 175, 55, 0.6);
+        }
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: #fdfdfd;
+            background-image: 
+                radial-gradient(
+                    circle var(--spotlight-size) at var(--x, -1000px) var(--y, -1000px),
+                    rgba(212, 175, 55, 0.08),
+                    transparent 40%
+                ),
+                linear-gradient(to bottom right, #ffffff, #fefae0);
+            color: #1a1a1a;
+            transition: background-color 0.5s ease;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .skill-tag, .edu-tag, .award-item {
+            background-color: rgba(212, 175, 55, 0.1);
+            color: rgba(150, 120, 40, 1);
+            transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        .skill-tag:hover, .edu-tag:hover, .award-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px var(--gold-color);
+            color: #1a1a1a;
+            background-color: rgba(212, 175, 55, 0.4);
+        }
+        .fade-in-section {
+            opacity: 0;
+            filter: blur(8px);
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+        }
+        .portfolio-card-image {
+            transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        .group:hover .portfolio-card-image {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav id="main-nav" class="fixed top-4 left-1/2 -translate-x-1/2 z-50">
+        <!-- Nav items will be injected here -->
+    </nav>
+
+    <div id="home" class="container mx-auto px-4 py-24 sm:py-32">
+
+        <!-- Hero Section -->
+        <header class="mb-32 fade-in-section">
+            <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+                <div id="profile-container" class="text-left">
+                    <!-- Profile content will be injected here -->
+                </div>
+                <div id="avatar-container" class="flex justify-center md:justify-end">
+                    <!-- Avatar will be injected here -->
+                </div>
+            </div>
+        </header>
+
+        <!-- About Me -->
+        <section id="about" class="max-w-4xl mx-auto mb-32 fade-in-section">
+            <div class="glass-card rounded-3xl p-8 md:p-12 shadow-xl">
+                <h2 id="about-title" class="text-3xl font-bold mb-6 text-main text-center"></h2>
+                <div id="about-container" class="text-center text-gray-600 italic leading-relaxed"></div>
+            </div>
+        </section>
+
+        <div class="max-w-6xl mx-auto grid md:grid-cols-5 gap-12 mb-32">
+            <!-- Education Section -->
+            <section id="education" class="md:col-span-3 fade-in-section">
+                <h2 id="education-title" class="text-4xl font-bold text-center mb-12 text-main"></h2>
+                <div id="education-container" class="space-y-8"></div>
+            </section>
+
+            <!-- Skills Section -->
+            <section id="skills" class="md:col-span-2 fade-in-section">
+                <h2 id="skills-title" class="text-4xl font-bold text-center mb-12 text-main"></h2>
+                <div class="glass-card rounded-3xl p-8 shadow-xl h-full">
+                    <div id="skills-container" class="flex flex-wrap justify-center gap-3"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Experience -->
+        <section id="experience" class="max-w-4xl mx-auto mb-32 fade-in-section">
+            <h2 id="experience-title" class="text-4xl font-bold text-center mb-16 text-main"></h2>
+            <div id="experience-container" class="space-y-8"></div>
+        </section>
+
+        <!-- Portfolio -->
+        <section id="portfolio" class="max-w-6xl mx-auto mb-32 fade-in-section">
+            <h2 id="portfolio-title" class="text-4xl font-bold text-center mb-16 text-main"></h2>
+            <div id="portfolio-container" class="grid md:grid-cols-2 gap-8"></div>
+        </section>
+        
+        <!-- Awards & Contact Grid -->
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 mb-32">
+            <!-- Awards -->
+            <section id="awards" class="fade-in-section h-full">
+                <h2 id="awards-title" class="text-4xl font-bold text-center mb-12 text-main"></h2>
+                <div class="glass-card rounded-3xl p-8 shadow-xl h-full flex flex-col justify-center items-center">
+                    <div id="awards-container" class="flex flex-wrap justify-center gap-4"></div>
+                </div>
+            </section>
+
+            <!-- Contact -->
+            <section id="contact" class="fade-in-section h-full">
+                <h2 id="contact-title" class="text-4xl font-bold text-center mb-12 text-main"></h2>
+                <div class="glass-card rounded-3xl p-8 shadow-xl h-full flex flex-col justify-center">
+                    <div id="contact-container" class="space-y-6 px-4"></div>
+                </div>
+            </section>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const { name, avatarUrl, title, titleEn, slogan, sloganEn, eduLogos, portfolioImages, navigation, about, education, skills, experience, portfolio, awards, contact } = RESUME_DATA;
+
+            // --- RENDER FUNCTIONS ---
+
+            const renderNav = () => {
+                const navContainer = document.getElementById('main-nav');
+                navContainer.innerHTML = `
+                    <div class="glass-card rounded-full px-6 py-3 shadow-lg">
+                        <div class="flex items-center gap-6 text-center text-sm font-medium text-gray-800">
+                            ${navigation.map(item => `
+                                <a href="${item.link}" class="hover:text-black transition-colors">
+                                    <div>${item.name}</div>
+                                    <div class="text-xs text-gray-500 opacity-70">${item.nameEn}</div>
+                                </a>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            };
+
+            const renderProfile = () => {
+                document.getElementById('profile-container').innerHTML = `
+                    <h1 class="text-5xl font-bold text-main mb-2">${name}</h1>
+                    <p class="text-xl text-secondary mb-1">${title}</p>
+                    <p class="text-lg text-gray-400 opacity-70 mb-6">${titleEn}</p>
+                    <p class="text-md text-secondary italic mb-8 h-5">${slogan}</p>
+                    <p class="text-sm text-gray-400 opacity-60 italic">${sloganEn}</p>
+                `;
+                document.getElementById('avatar-container').innerHTML = `<img src="${avatarUrl}" alt="${name} 头像" class="w-48 h-48 rounded-full shadow-2xl object-cover">`;
+            };
+            
+            const renderSectionTitle = (elementId, title, titleEn) => {
+                document.getElementById(elementId).innerHTML = `${title}<span class="block text-lg text-gray-500 opacity-70 mt-1">${titleEn}</span>`;
+            };
+
+            const renderAbout = () => {
+                renderSectionTitle('about-title', about.title, about.titleEn);
+                document.getElementById('about-container').innerHTML = `<p>${about.description}</p><p class="mt-4 text-xs opacity-80">${about.descriptionEn}</p>`;
+            };
+
+            const renderEducation = () => {
+                renderSectionTitle('education-title', education.title, education.titleEn);
+                document.getElementById('education-container').innerHTML = education.items.map(edu => `
+                    <div class="glass-card rounded-2xl p-6 shadow-lg flex items-center gap-6">
+                        <img src="${eduLogos[edu.logoKey]}" alt="${edu.university} 校徽" class="w-16 h-16 object-contain flex-shrink-0">
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="text-lg font-bold text-main">${edu.university}</h3>
+                                    <p class="text-gray-600">${edu.degree}</p>
+                                </div>
+                                <div class="text-gray-500 font-medium text-right text-sm flex-shrink-0 ml-4">${edu.duration}</div>
+                            </div>
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                ${edu.tags.map(tag => `<span class="edu-tag text-xs px-3 py-1 rounded-full cursor-pointer">${tag}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            };
+
+            const renderSkills = () => {
+                renderSectionTitle('skills-title', skills.title, skills.titleEn);
+                document.getElementById('skills-container').innerHTML = skills.items.map(skill => `<span class="skill-tag px-4 py-2 rounded-full text-sm font-medium cursor-pointer">${skill}</span>`).join('');
+            };
+
+            const renderExperience = () => {
+                renderSectionTitle('experience-title', experience.title, experience.titleEn);
+                document.getElementById('experience-container').innerHTML = experience.items.map(exp => `
+                    <div class="glass-card rounded-2xl p-6 shadow-lg transition-all duration-500 hover:shadow-2xl hover:scale-[1.02]">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-main">${exp.role}</h3>
+                                <p class="text-gray-600">${exp.company}</p>
+                            </div>
+                            <div class="text-gray-500 font-medium text-right text-sm">${exp.time}</div>
+                        </div>
+                        <ul class="list-disc list-inside text-gray-700 text-sm space-y-1">
+                            ${exp.description.map(d => `<li>${d}</li>`).join('')}
+                        </ul>
+                    </div>
+                `).join('');
+            };
+
+            const renderPortfolio = () => {
+                renderSectionTitle('portfolio-title', portfolio.title, portfolio.titleEn);
+                const container = document.getElementById('portfolio-container');
+                const items = portfolio.items;
+                const initialCount = 5;
+
+                const createCardHtml = (item) => `
+                    <a href="${item.link}" target="_blank" class="group block glass-card rounded-2xl p-6 shadow-lg overflow-hidden transition-all duration-300 hover:scale-[1.02] portfolio-card">
+                        <div class="relative h-48 rounded-lg mb-6 overflow-hidden bg-gray-50 flex items-center justify-center">
+                            <img src="${item.imageUrl}" alt="${item.title}" 
+                                 class="absolute w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                 onerror="this.style.display='none'; this.parentElement.style.backgroundColor='rgba(212, 175, 55, 0.1)'; this.parentElement.innerHTML += '<span style=\'color:rgba(212,175,55,0.5);font-size:0.8rem\'>Image not found</span>';">
+                        </div>
+                        <h3 class="text-lg font-bold text-main mb-2">${item.title}</h3>
+                        <p class="text-gray-600 text-sm">${item.desc}</p>
+                    </a>
+                `;
+
+                // Render first 5 items
+                container.innerHTML = items.slice(0, initialCount).map(createCardHtml).join('');
+
+                // Handle "View More" button
+                if (items.length > initialCount) {
+                    let btnContainer = document.getElementById('portfolio-btn-container');
+                    if (!btnContainer) {
+                        btnContainer = document.createElement('div');
+                        btnContainer.id = 'portfolio-btn-container';
+                        btnContainer.className = 'text-center mt-12';
+                        container.parentNode.insertBefore(btnContainer, container.nextSibling);
+                    }
+
+                    btnContainer.innerHTML = `
+                        <button id="load-more-btn" class="glass-card px-8 py-3 rounded-full text-main font-bold hover:bg-white/60 transition-all shadow-lg cursor-pointer">
+                            查看更多 / View More
+                        </button>
+                    `;
+
+                    document.getElementById('load-more-btn').addEventListener('click', function() {
+                        const remainingItems = items.slice(initialCount);
+                        const remainingHtml = remainingItems.map(createCardHtml).join('');
+                        
+                        container.insertAdjacentHTML('beforeend', remainingHtml);
+                        
+                        // Animation for new items
+                        const newCards = container.querySelectorAll(`.portfolio-card:nth-child(n+${initialCount + 1})`);
+                        newCards.forEach((card, i) => {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                card.style.transition = 'all 0.6s ease';
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, i * 50);
+                        });
+
+                        btnContainer.style.display = 'none';
+                    });
+                }
+            };
+
+            const renderAwards = () => {
+                renderSectionTitle('awards-title', awards.title, awards.titleEn);
+                document.getElementById('awards-container').innerHTML = awards.items.map(award => `<span class="award-item px-4 py-2 rounded-full text-sm font-medium cursor-pointer">${award}</span>`).join('');
+            };
+
+            const renderContact = () => {
+                renderSectionTitle('contact-title', contact.title, contact.titleEn);
+                document.getElementById('contact-container').innerHTML = contact.items.map(item => `
+                    <div class="flex items-center gap-6 p-4 rounded-xl hover:bg-white/40 transition-colors duration-300 group cursor-pointer">
+                        <div class="w-12 h-12 flex items-center justify-center bg-white/50 rounded-full shadow-sm text-2xl group-hover:scale-110 transition-transform">
+                            ${item.icon}
+                        </div>
+                        <div>
+                            <div class="text-sm text-gray-500 font-medium mb-1">${item.type}</div>
+                            <div class="text-lg font-bold text-main select-all">${item.value}</div>
+                        </div>
+                    </div>
+                `).join('');
+            };
+
+            // --- INITIALIZE ALL ---
+            renderNav();
+            renderProfile();
+            renderAbout();
+            renderEducation();
+            renderSkills();
+            renderExperience();
+            renderPortfolio();
+            renderAwards();
+            renderContact();
+
+            // --- INTERACTIVITY ---
+            // Mouse spotlight effect
+            window.addEventListener('mousemove', e => {
+                document.body.style.setProperty('--x', e.clientX + 'px');
+                document.body.style.setProperty('--y', e.clientY + 'px');
+            });
+
+            // Fade-in sections on scroll
+            const sections = document.querySelectorAll('.fade-in-section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            sections.forEach(section => observer.observe(section));
+        });
+    </script>
+</body>
+</html>
